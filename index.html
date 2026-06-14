@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pastel Memory Gallery</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <h1>Gallery</h1>
+        
+        <div class="control-panel">
+            <div class="upload-container">
+                <input type="file" id="fileUpload" accept="image/*" style="display: none;">
+                <label for="fileUpload" class="upload-dropzone" id="dropzone">
+                    🌸 <span>Click or Drag an image here to upload</span>
+                </label>
+                
+                <div class="upload-metadata">
+                    <input type="date" id="imgDate">
+                    <select id="imgCategory">
+                        <option value="nature">🌿 Nature</option>
+                        <option value="travel">✈️ Travel</option>
+                        <option value="personal">🌸 Personal</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="search-filter-row">
+                <input type="text" id="searchBar" placeholder="🔍 Search by category (nature, travel...)...">
+                <div class="view-toggle">
+                    <button class="toggle-btn active" id="viewDateBtn">Date Wise</button>
+                    <button class="toggle-btn" id="viewMonthBtn">Month Wise</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="gallery-container"></main>
+
+    <div class="lightbox" id="lightbox">
+        <span class="close-btn" id="closeBtn">&times;</span>
+        
+        <div class="lightbox-toolbar">
+            <button id="deleteBtn" title="Delete Image">🗑️ Delete</button>
+            <button id="shareBtn" title="Copy Link">🔗 Share</button>
+        </div>
+
+        <button class="nav-btn prev-btn" id="prevBtn">&#10094;</button>
+        <div class="lightbox-content">
+            <img src="" alt="Expanded View" id="lightbox-img">
+        </div>
+        <button class="nav-btn next-btn" id="nextBtn">&#10095;</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
